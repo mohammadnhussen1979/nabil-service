@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="خدمات نبيل" />
+  <title>خدمات نبيل لفحص وصيانة السيارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #141b29;
+      --surface-2: #1c2638;
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #10b981;
+      --border: rgba(212, 175, 55, 0.22);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #06090e;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 84px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    header {
+      padding: 16px 18px 14px;
+      background: linear-gradient(180deg, #141c2c 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #8c6d1a);
+      display: grid;
+      place-items: center;
+      color: #0b0f17;
+      font-weight: 800;
+      font-size: 19px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand h1 { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .brand p { font-size: 11px; color: var(--gold-light); }
+
+    .call-mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #installBanner {
+      display: none;
+      margin: 12px 16px 0;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(20, 27, 41, 0.95));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #installBanner p { font-size: 12px; color: var(--text); line-height: 1.4; }
+
+    #installBtn {
+      background: var(--gold);
+      color: #0b0f17;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    main { padding: 16px; flex: 1; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b2538 0%, #101622 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; line-height: 1.35; }
+    .hero p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #b89222);
+      color: #0b0f17;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .section-title { font-size: 15px; font-weight: 800; color: var(--gold-light); margin: 18px 0 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .service-card .icon { font-size: 24px; margin-bottom: 8px; }
+    .service-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .service-card p { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+    .form-group { margin-bottom: 13px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #e5e7eb; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 74px; }
+
+    .record-item {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .record-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .record-car { font-weight: 800; font-size: 14px; }
+    .record-date { font-size: 11px; color: var(--gold-light); }
+    .record-meta { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .record-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    .btn-sm {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-sm.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row span { font-size: 20px; }
+    .info-row strong { display: block; font-size: 13.5px; }
+    .info-row small { color: var(--muted); font-size: 12px; }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(14, 20, 30, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      backdrop-filter: blur(10px);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: var(--gold-light); }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <h1 id="headerName">خدمات نبيل لفحص وصيانة السيارات</h1>
+          <p>ميكانيك • كهرباء • برمجة وتعديل</p>
+        </div>
+      </div>
+      <a class="call-mini" id="headerCall" href="tel:+9647809146223">اتصال</a>
+    </header>
+
+    <div id="installBanner">
+      <p>ثبّت تطبيق <strong>خدمات نبيل</strong> على شاشة موبايلك للوصول السريع.</p>
+      <button id="installBtn">تثبيت</button>
+    </div>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <span class="badge">السيارات الأمريكية والآسيوية</span>
+          <h2>فحص دقيق، صيانة احترافية، وبرمجة متخصصة</h2>
+          <p>نقدم فحص الكمبيوتر المتقدم، صيانة الميكانيك والكهرباء، وتعديل برمجة المحرك والكير (ECU/TCU) لتقليل الدوانز وتحسين الأداء وصرفية الوقود.</p>
+          <button class="btn-primary" onclick="goTab('book')">احجز موعدك الآن عبر واتساب</button>
+        </div>
+
+        <h3 class="section-title">أبرز خدمات الورشة</h3>
+        <div class="grid-2">
+          <div class="card service-card">
+            <div class="icon">💻</div>
+            <h3>فحص كمبيوتر</h3>
+            <p>كشف أعطال الحساسات والضفائر بدقة بأحدث أجهزة الفحص.</p>
+          </div>
+          <div class="card service-card">
+            <div class="icon">⚙️</div>
+            <h3>برمجة وتعديل</h3>
+            <p>برمجة عقول المحرك والكير، معالجة الدوانز وسلاسة التبديل.</p>
+          </div>
+          <div class="card service-card">
+            <div class="icon">🔧</div>
+            <h3>صيانة ميكانيكية</h3>
+            <p>تصفية كاملة، تبديل زيوت، فحمات، وبلكات وفق المواصفات.</p>
+          </div>
+          <div class="card service-card">
+            <div class="icon">⚡</div>
+            <h3>كهرباء السيارات</h3>
+            <p>تشخيص أعطال الكهرباء، البطارية، الداينمو والأنظمة الإلكترونية.</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">السيارات التي نخدمها</h3>
+        <div class="card" style="font-size: 13px; color: var(--muted); line-height: 1.8;">
+          فورد (Ford) • شيفروليه وجي إم سي (GM) • دودج وكرايسلر وجيب ورام (Mopar) • تويوتا (Toyota) • مرسيدس بنز (Mercedes-Benz)
+        </div>
+      </section>
+
+      <section id="book" class="page">
+        <h3 class="section-title" style="margin-top: 0;">حجز موعد صيانة أو فحص</h3>
+        <div class="card">
+          <form id="bookingForm">
+            <div class="form-group">
+              <label>الاسم الكامل</label>
+              <input type="text" id="custName" placeholder="مثال: أحمد علي" required />
+            </div>
+            <div class="form-group">
+              <label>رقم الموبايل</label>
+              <input type="tel" id="custPhone" placeholder="0780xxxxxxx" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>نوع السيارة</label>
+                <input type="text" id="carMake" placeholder="مثال: فورد توروس" required />
+              </div>
+              <div class="form-group">
+                <label>الموديل</label>
+                <input type="text" id="carYear" placeholder="مثال: 2013" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>نوع الخدمة المطلوبة</label>
+              <select id="serviceType" required>
+                <option value="فحص كمبيوتر شامل">فحص كمبيوتر شامل</option>
+                <option value="برمجة وتعديل (ECU/TCU)">برمجة وتعديل (ECU/TCU)</option>
+                <option value="تبديل دهن وفلاتر">تبديل دهن وفلاتر</option>
+                <option value="صيانة ميكانيكية / تصفية">صيانة ميكانيكية / تصفية</option>
+                <option value="فحص وتصليح كهرباء">فحص وتصليح كهرباء</option>
+                <option value="معالجة مشكلة دوانز / عزم">معالجة مشكلة دوانز / عزم</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>التاريخ المفضل</label>
+              <input type="date" id="bookDate" required />
+            </div>
+            <div class="form-group">
+              <label>ملاحظات أو وصف العطل (اختياري)</label>
+              <textarea id="bookNotes" placeholder="اكتب أي تفاصيل أو أعراض تظهر بالسيارة..."></textarea>
+            </div>
+            <button type="submit" class="btn-wa">إرسال الحجز مباشرة عبر واتساب</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="history" class="page">
+        <h3 class="section-title" style="margin-top: 0;">سجل صيانة سيارتي</h3>
+        <div class="card" style="margin-bottom: 14px;">
+          <form id="recordForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>السيارة والموديل</label>
+                <input type="text" id="recCar" placeholder="مثال: تاهو 2018" required />
+              </div>
+              <div class="form-group">
+                <label>العداد (كم / ميل)</label>
+                <input type="text" id="recOdo" placeholder="مثال: 120000" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>الصيانة أو القطع التي تم تبديلها</label>
+              <input type="text" id="recWork" placeholder="مثال: دهن محرك + فلتر + بلكات إريديوم" required />
+            </div>
+            <div class="form-group">
+              <label>تاريخ الصيانة</label>
+              <input type="date" id="recDate" required />
+            </div>
+            <button type="submit" class="btn-primary">حفظ في السجل</button>
+          </form>
+        </div>
+
+        <h3 class="section-title">السجلات المحفوظة على جهازك</h3>
+        <div id="recordsList"></div>
+      </section>
+
+      <section id="contact" class="page">
+        <h3 class="section-title" style="margin-top: 0;">معلومات الورشة والتواصل</h3>
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="info-row">
+            <span>🏪</span>
+            <div>
+              <strong id="infoName">خدمات نبيل لفحص وصيانة السيارات</strong>
+              <small>ميكانيك، كهرباء، برمجة وتعديل عقول</small>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>📍</span>
+            <div>
+              <strong>الموقع</strong>
+              <small id="infoAddress">نفق الشرطة، بغداد، العراق</small>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>📞</span>
+            <div>
+              <strong>أرقام الهواتف</strong>
+              <small dir="ltr">07809146223 / 07725206970</small>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 10px;">
+          <a id="waDirectBtn" class="btn-wa" target="_blank" rel="noopener">مراسلة مباشرة عبر واتساب (07809146223)</a>
+          <a id="callLine1Btn" class="btn-primary" href="tel:+9647809146223">اتصال الخط الأول: 07809146223</a>
+          <a id="callLine2Btn" class="btn-sm" href="tel:+9647725206970" style="padding: 12px; font-size: 13.5px;">اتصال الخط الثاني: 07725206970</a>
+          <a id="mapsBtn" class="btn-sm" target="_blank" rel="noopener" style="padding: 12px; font-size: 13.5px;">فتح الموقع على خرائط كوكل 📍</a>
+          <button class="btn-sm" style="padding: 12px; font-size: 13.5px;" onclick="shareWorkshop()">مشاركة بطاقة الورشة للزبائن</button>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">
+        <span class="ico">🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-btn" data-tab="book" onclick="goTab('book')">
+        <span class="ico">📅</span>
+        <span>حجز موعد</span>
+      </button>
+      <button class="nav-btn" data-tab="history" onclick="goTab('history')">
+        <span class="ico">🗂️</span>
+        <span>سجل سيارتي</span>
+      </button>
+      <button class="nav-btn" data-tab="contact" onclick="goTab('contact')">
+        <span class="ico">📞</span>
+        <span>الورشة</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast">تم الحفظ بنجاح</div>
+
+  <script>
+    const WORKSHOP_CONFIG = {
+      name: "خدمات نبيل لفحص وصيانة السيارات",
+      phone1: "+9647809146223",
+      phone2: "+9647725206970",
+      whatsapp: "9647809146223",
+      address: "نفق الشرطة، بغداد، العراق",
+      mapsUrl: "https://maps.google.com/?q=33.304600,44.323971"
+    };
+
+    document.getElementById('headerName').textContent = WORKSHOP_CONFIG.name;
+    document.getElementById('infoName').textContent = WORKSHOP_CONFIG.name;
+    document.getElementById('infoAddress').textContent = WORKSHOP_CONFIG.address;
+    document.getElementById('headerCall').href = `tel:${WORKSHOP_CONFIG.phone1}`;
+    document.getElementById('callLine1Btn').href = `tel:${WORKSHOP_CONFIG.phone1}`;
+    document.getElementById('callLine2Btn').href = `tel:${WORKSHOP_CONFIG.phone2}`;
+    document.getElementById('waDirectBtn').href = `https://wa.me/${WORKSHOP_CONFIG.whatsapp}`;
+    document.getElementById('mapsBtn').href = WORKSHOP_CONFIG.mapsUrl;
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('bookDate').value = today;
+    document.getElementById('recDate').value = today;
+
+    function goTab(tabId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function shareWorkshop() {
+      const text =
+        `${WORKSHOP_CONFIG.name}\n` +
+        `هاتف 1: 07809146223\n` +
+        `هاتف 2: 07725206970\n` +
+        `العنوان: ${WORKSHOP_CONFIG.address}\n` +
+        `الموقع: ${WORKSHOP_CONFIG.mapsUrl}\n` +
+        `الرابط: ${window.location.href}`;
+
+      if (navigator.share) {
+        navigator.share({ title: WORKSHOP_CONFIG.name, text }).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const car = document.getElementById('carMake').value.trim();
+      const year = document.getElementById('carYear').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const date = document.getElementById('bookDate').value;
+      const notes = document.getElementById('bookNotes').value.trim() || 'لا توجد';
+
+      const msg =
+        `مرحباً، أرغب بحجز موعد في ${WORKSHOP_CONFIG.name}\n` +
+        `━━━━━━━━━━\n` +
+        `الاسم: ${name}\n` +
+        `الموبايل: ${phone}\n` +
+        `السيارة: ${car} (${year})\n` +
+        `الخدمة: ${service}\n` +
+        `التاريخ المفضل: ${date}\n` +
+        `ملاحظات: ${notes}`;
+
+      window.open(`https://wa.me/${WORKSHOP_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    const STORAGE_KEY = 'nabil_workshop_records_v1';
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderRecords() {
+      const container = document.getElementById('recordsList');
+      const list = getRecords();
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">لا توجد سجلات محفوظة بعد. أضف أول صيانة لسيارتك بالأعلى.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((r, i) => `
+        <div class="record-item">
+          <div class="record-top">
+            <span class="record-car">${r.car}</span>
+            <span class="record-date">${r.date}</span>
+          </div>
+          <div class="record-meta">
+            العداد: ${r.odo}<br>
+            العمل المنجز: ${r.work}
+          </div>
+          <div class="record-actions">
+            <button class="btn-sm" onclick="shareRecord(${i})">مشاركة عبر واتساب</button>
+            <button class="btn-sm danger" onclick="deleteRecord(${i})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('recordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = getRecords();
+      list.unshift({
+        car: document.getElementById('recCar').value.trim(),
+        odo: document.getElementById('recOdo').value.trim(),
+        work: document.getElementById('recWork').value.trim(),
+        date: document.getElementById('recDate').value
+      });
+      saveRecords(list);
+      e.target.reset();
+      document.getElementById('recDate').value = today;
+      renderRecords();
+      showToast('تم حفظ الصيانة في السجل');
+    });
+
+    function deleteRecord(index) {
+      const list = getRecords();
+      list.splice(index, 1);
+      saveRecords(list);
+      renderRecords();
+    }
+
+    function shareRecord(index) {
+      const r = getRecords()[index];
+      const msg =
+        `سجل صيانة (${WORKSHOP_CONFIG.name})\n` +
+        `السيارة: ${r.car}\n` +
+        `التاريخ: ${r.date}\n` +
+        `العداد: ${r.odo}\n` +
+        `العمل المنجز: ${r.work}`;
+      window.open(`https://wa.me/${WORKSHOP_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderRecords();
+
+    const manifest = {
+      name: WORKSHOP_CONFIG.name,
+      short_name: "خدمات نبيل",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0b0f17",
+      theme_color: "#0b0f17",
+      icons: [
+        {
+          src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23d4af37'/><text x='50%25' y='56%25' font-size='100' font-weight='bold' text-anchor='middle' dominant-baseline='middle' fill='%230b0f17'>N</text></svg>",
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBanner.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
